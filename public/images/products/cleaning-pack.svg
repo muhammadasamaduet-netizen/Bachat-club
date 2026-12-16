@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" fill="none">
+  <rect width="640" height="420" rx="20" fill="#E8F5EF"/>
+  <rect x="24" y="24" width="592" height="372" rx="14" fill="#FFFFFF" stroke="#087F5B" stroke-width="2"/>
+  <rect x="235" y="105" width="80" height="175" rx="14" fill="#087F5B"/>
+  <rect x="330" y="130" width="75" height="150" rx="14" fill="#0EA5E9"/>
+  <text x="275" y="195" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">FLOOR</text>
+  <text x="367" y="205" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">GLASS</text>
+  <text x="320" y="330" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#17211D">Household Cleaning Pack (Sample)</text>
+</svg>

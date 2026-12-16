@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" fill="none">
+  <rect width="640" height="420" rx="20" fill="#E8F5EF"/>
+  <rect x="24" y="24" width="592" height="372" rx="14" fill="#FFFFFF" stroke="#D0E8DC" stroke-width="2"/>
+  <circle cx="320" cy="180" r="64" fill="#E8F5EF"/>
+  <path d="M292 180L312 200L352 160" stroke="#087F5B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="320" y="286" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#17211D">BACHAT CLUB</text>
+  <text x="320" y="316" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#5B6660">DEMO PRODUCT IMAGE</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" fill="none">
+  <rect width="640" height="420" rx="20" fill="#FEF9E7"/>
+  <rect x="24" y="24" width="592" height="372" rx="14" fill="#FFFFFF" stroke="#F5C451" stroke-width="2"/>
+  <rect x="260" y="95" width="120" height="190" rx="18" fill="#F5C451"/>
+  <rect x="295" y="70" width="50" height="28" rx="6" fill="#087F5B"/>
+  <rect x="275" y="145" width="90" height="75" rx="8" fill="#FFFFFF"/>
+  <text x="320" y="180" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#064E3B">OIL</text>
+  <text x="320" y="202" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#5B6660">5 LITRE</text>
+  <text x="320" y="330" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#17211D">Cooking Oil 5L (Sample)</text>
+</svg>

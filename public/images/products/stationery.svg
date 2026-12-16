@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" fill="none">
+  <rect width="640" height="420" rx="20" fill="#F5F3FF"/>
+  <rect x="24" y="24" width="592" height="372" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/>
+  <rect x="235" y="110" width="120" height="170" rx="12" fill="#6D28D9"/>
+  <rect x="370" y="120" width="24" height="150" rx="6" fill="#F5C451"/>
+  <text x="295" y="192" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">12 BOOKS</text>
+  <text x="295" y="212" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#DDD6FE">+ 10 PENS</text>
+  <text x="320" y="330" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#17211D">School Stationery Bundle (Sample)</text>
+</svg>

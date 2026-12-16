@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" fill="none">
+  <rect width="640" height="420" rx="20" fill="#ECFEFF"/>
+  <rect x="24" y="24" width="592" height="372" rx="14" fill="#FFFFFF" stroke="#0891B2" stroke-width="2"/>
+  <rect x="245" y="105" width="150" height="180" rx="16" fill="#0E7490"/>
+  <circle cx="320" cy="190" r="46" fill="#FFFFFF"/>
+  <text x="320" y="188" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#0E7490">WASHING</text>
+  <text x="320" y="208" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#5B6660">3 KG</text>
+  <text x="320" y="330" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#17211D">Washing Powder 3kg (Sample)</text>
+</svg>
