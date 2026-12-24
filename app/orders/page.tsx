@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
-import { CheckCircle2, Clock, Package, CreditCard } from "lucide-react";
+import { CheckCircle2, Clock, ShoppingBag, CreditCard, ArrowRight } from "lucide-react";
 import { AppShell } from "@/components/domain/app-shell";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -36,15 +36,15 @@ export default function OrdersPage() {
 
   return (
     <AppShell>
-      <div className="space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold">My Orders</h1>
-            <p className="text-sm text-[#5B6660] mt-1">
+            <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight">My Orders</h1>
+            <p className="text-xs sm:text-sm text-[#5B6660] mt-0.5">
               Track your group-buy commitments, final prices, and fulfilment status.
             </p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex gap-1.5">
             {(["all", "active", "completed"] as const).map((f) => (
               <Button
                 key={f}
@@ -65,11 +65,21 @@ export default function OrdersPage() {
             ))}
           </div>
         ) : filtered.length === 0 ? (
-          <div className="bg-white border border-[#E4E9E6] rounded-[18px] p-8 text-center space-y-3">
-            <Package className="w-8 h-8 text-[#5B6660] mx-auto" aria-hidden="true" />
-            <p className="text-sm text-[#5B6660]">No orders in this view yet.</p>
-            <Link href="/explore">
-              <Button>Explore Live Deals</Button>
+          <div className="bg-white border border-[#E4E9E6] rounded-[20px] p-8 sm:p-10 text-center space-y-4">
+            <div className="w-14 h-14 rounded-2xl bg-[#E8F5EF] text-[#087F5B] flex items-center justify-center mx-auto">
+              <ShoppingBag className="w-7 h-7" aria-hidden="true" />
+            </div>
+            <div className="space-y-1 max-w-sm mx-auto">
+              <h2 className="text-lg font-bold text-[#17211D]">No orders here yet</h2>
+              <p className="text-sm text-[#5B6660]">
+                Join a neighbourhood group deal to lock in wholesale prices. You only pay after the group reaches its target.
+              </p>
+            </div>
+            <Link href="/explore" className="inline-block">
+              <Button size="lg">
+                Explore Live Deals
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Button>
             </Link>
           </div>
         ) : (
@@ -79,25 +89,25 @@ export default function OrdersPage() {
               return (
                 <article
                   key={order.id}
-                  className="bg-white border border-[#E4E9E6] rounded-[18px] p-5 space-y-4"
+                  className="bg-white border border-[#E4E9E6] rounded-[18px] p-4 sm:p-5 space-y-4 shadow-xs"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div>
-                      <div className="flex items-center gap-2">
+                    <div className="space-y-1">
+                      <div className="flex items-center gap-1.5">
                         {order.isDemo && <Badge variant="accent">DEMO</Badge>}
                         <Badge variant={order.status === "COMPLETED" ? "mint" : "neutral"}>
                           {order.status.replace(/_/g, " ")}
                         </Badge>
                       </div>
-                      <h2 className="font-bold text-lg mt-2">{order.dealTitle}</h2>
+                      <h2 className="font-bold text-base sm:text-lg pt-1">{order.dealTitle}</h2>
                       <p className="text-xs text-[#5B6660]">
-                        Qty: {order.quantity} • {order.fulfilmentType.toUpperCase()} •{" "}
+                        Qty: <strong>{order.quantity}</strong> • {order.fulfilmentType.toUpperCase()} •{" "}
                         {formatKarachiDate(order.createdAtIso)}
                       </p>
                     </div>
                     <div className="text-right">
-                      <div className="text-xs text-[#5B6660]">
-                        {order.finalUnitPrice ? "Final Price" : "Provisional Price"}
+                      <div className="text-[11px] font-semibold text-[#5B6660]">
+                        {order.finalUnitPrice ? "Final Payable" : "Provisional"}
                       </div>
                       <div className="text-xl font-extrabold text-[#064E3B]">
                         {formatPKR((order.finalUnitPrice ?? order.unitPriceAtJoin) * order.quantity)}
@@ -112,7 +122,7 @@ export default function OrdersPage() {
                   </div>
 
                   {/* Visual Timeline */}
-                  <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 pt-2 border-t border-[#E4E9E6]">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 pt-3 border-t border-[#E4E9E6]">
                     {TIMELINE_STEPS.map((step, idx) => {
                       const done = currentIdx >= idx;
                       return (

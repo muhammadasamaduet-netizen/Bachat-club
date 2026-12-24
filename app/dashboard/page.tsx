@@ -3,7 +3,15 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
-import { MapPin, PiggyBank, ShoppingBag, Sparkles, ArrowRight } from "lucide-react";
+import {
+  MapPin,
+  PiggyBank,
+  ShoppingBag,
+  Sparkles,
+  ArrowRight,
+  Flame,
+  Clock,
+} from "lucide-react";
 import { AppShell } from "@/components/domain/app-shell";
 import { DealCard } from "@/components/domain/deal-card";
 import { Badge } from "@/components/ui/badge";
@@ -14,12 +22,12 @@ import { calculateVerifiedSavings } from "@/lib/pricing";
 
 const CATEGORIES = [
   { slug: "grocery", label: "Grocery" },
-  { slug: "household-essentials", label: "Household Essentials" },
+  { slug: "household-essentials", label: "Household" },
+  { slug: "kitchen-essentials", label: "Kitchen" },
+  { slug: "stationery", label: "Stationery" },
   { slug: "personal-care", label: "Personal Care" },
   { slug: "electronics", label: "Electronics" },
   { slug: "clothing", label: "Clothing" },
-  { slug: "stationery", label: "Stationery" },
-  { slug: "kitchen-essentials", label: "Kitchen Essentials" },
   { slug: "other", label: "Other" },
 ];
 
@@ -37,9 +45,14 @@ export default function DashboardPage() {
     queryFn: () => provider.getNeighbourhoods(),
   });
 
-  const { data: deals = [], isLoading: dealsLoading } = useQuery({
+  const { data: localDeals = [], isLoading: dealsLoading } = useQuery({
     queryKey: ["deals", { neighbourhood: selectedNeighbourhood }],
     queryFn: () => provider.getDeals({ neighbourhood: selectedNeighbourhood }),
+  });
+
+  const { data: allDeals = [] } = useQuery({
+    queryKey: ["deals", { sort: "most_participants" }],
+    queryFn: () => provider.getDeals({ sort: "most_participants" }),
   });
 
   const { data: orders = [] } = useQuery({
@@ -66,91 +79,104 @@ export default function DashboardPage() {
   ).length;
 
   const activeHood = neighbourhoods.find((n) => n.slug === selectedNeighbourhood);
+  const trendingDeals = allDeals.filter((d) => d.status === "OPEN").slice(0, 3);
+  const recentlyAdded = [...allDeals].reverse().slice(0, 3);
 
   return (
     <AppShell>
-      <div className="space-y-8">
-        {/* Greeting & Neighbourhood */}
-        <section className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="space-y-6">
+        {/* Greeting & Compact Neighbourhood Selector */}
+        <section className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#17211D]">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-[#17211D] tracking-tight">
               {getTimeAwareGreeting(user?.firstName ?? "Neighbour")}
             </h1>
-            <p className="text-sm text-[#5B6660] mt-1">
-              Your community group-buying hub in Peshawar.
+            <p className="text-xs sm:text-sm text-[#5B6660] mt-0.5">
+              Join neighbours in Peshawar to unlock wholesale prices.
             </p>
           </div>
-          <div className="flex items-center gap-2">
-            <MapPin className="w-4 h-4 text-[#087F5B]" aria-hidden="true" />
-            <label htmlFor="hood-select" className="sr-only">
-              Select neighbourhood
-            </label>
-            <select
-              id="hood-select"
-              value={selectedNeighbourhood}
-              onChange={(e) => setSelectedNeighbourhood(e.target.value)}
-              className="bg-white border border-[#E4E9E6] rounded-[10px] px-3 py-2 text-sm font-semibold min-h-[44px]"
-            >
-              {neighbourhoods.map((n) => (
-                <option key={n.slug} value={n.slug}>
-                  {n.name}
-                </option>
-              ))}
-            </select>
+          <div className="flex items-center gap-2 self-start sm:self-auto">
+            <div className="relative flex items-center bg-white border border-[#E4E9E6] rounded-[11px] px-3 min-h-[40px] shadow-xs">
+              <MapPin className="w-4 h-4 text-[#087F5B] mr-1.5 shrink-0" aria-hidden="true" />
+              <label htmlFor="hood-select" className="sr-only">
+                Select neighbourhood
+              </label>
+              <select
+                id="hood-select"
+                value={selectedNeighbourhood}
+                onChange={(e) => setSelectedNeighbourhood(e.target.value)}
+                className="bg-transparent text-xs sm:text-sm font-semibold text-[#17211D] focus:outline-none cursor-pointer pr-2"
+              >
+                {neighbourhoods.map((n) => (
+                  <option key={n.slug} value={n.slug}>
+                    {n.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <Link href="/explore">
+              <Button size="sm" className="min-h-[40px]">
+                Explore Deals
+              </Button>
+            </Link>
           </div>
         </section>
 
-        {/* Your Savings & Community */}
-        <section className="grid sm:grid-cols-3 gap-4">
-          <div className="bg-white border border-[#E4E9E6] rounded-[18px] p-5 space-y-1">
-            <div className="flex items-center justify-between text-xs font-semibold text-[#5B6660]">
+        {/* Two-column stats on mobile/tablet, 3-column on desktop */}
+        <section className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+          <div className="bg-white border border-[#E4E9E6] rounded-[16px] p-4 space-y-1 shadow-xs">
+            <div className="flex items-center justify-between text-[11px] font-bold text-[#5B6660] tracking-wide">
               <span>VERIFIED SAVINGS</span>
               <PiggyBank className="w-4 h-4 text-[#087F5B]" aria-hidden="true" />
             </div>
-            <div className="text-2xl font-extrabold text-[#064E3B]">
+            <div className="text-lg sm:text-2xl font-extrabold text-[#064E3B]">
               {formatPKR(verifiedSavings)}
             </div>
-            <p className="text-xs text-[#5B6660]">
-              From {completedCount} completed {completedCount === 1 ? "order" : "orders"}
+            <p className="text-[11px] text-[#5B6660]">
+              {completedCount} completed {completedCount === 1 ? "order" : "orders"}
             </p>
           </div>
 
-          <div className="bg-white border border-[#E4E9E6] rounded-[18px] p-5 space-y-1">
-            <div className="flex items-center justify-between text-xs font-semibold text-[#5B6660]">
-              <span>ACTIVE COMMITMENTS</span>
+          <div className="bg-white border border-[#E4E9E6] rounded-[16px] p-4 space-y-1 shadow-xs">
+            <div className="flex items-center justify-between text-[11px] font-bold text-[#5B6660] tracking-wide">
+              <span>ACTIVE DEALS</span>
               <ShoppingBag className="w-4 h-4 text-[#087F5B]" aria-hidden="true" />
             </div>
-            <div className="text-2xl font-extrabold text-[#17211D]">{activeCount}</div>
-            <p className="text-xs text-[#5B6660]">
+            <div className="text-lg sm:text-2xl font-extrabold text-[#17211D]">
+              {activeCount}
+            </div>
+            <p className="text-[11px] text-[#5B6660]">
               <Link href="/orders" className="text-[#087F5B] font-semibold hover:underline">
-                View My Orders →
+                Track orders →
               </Link>
             </p>
           </div>
 
-          <div className="bg-[#E8F5EF] border border-[#cde6da] rounded-[18px] p-5 space-y-1">
-            <div className="flex items-center justify-between text-xs font-semibold text-[#064E3B]">
+          <div className="col-span-2 lg:col-span-1 bg-[#E8F5EF] border border-[#cde6da] rounded-[16px] p-4 space-y-1">
+            <div className="flex items-center justify-between text-[11px] font-bold text-[#064E3B] tracking-wide">
               <span>YOUR COMMUNITY</span>
               <Sparkles className="w-4 h-4 text-[#087F5B]" aria-hidden="true" />
             </div>
-            <div className="text-2xl font-extrabold text-[#064E3B]">
+            <div className="text-lg sm:text-2xl font-extrabold text-[#064E3B]">
               {activeHood?.name ?? "Hayatabad"}
             </div>
-            <p className="text-xs text-[#064E3B]">
-              {deals.filter((d) => d.status === "OPEN").length} open deals near you
+            <p className="text-[11px] text-[#064E3B]">
+              {localDeals.filter((d) => d.status === "OPEN").length} open deals near you
             </p>
           </div>
         </section>
 
-        {/* Categories */}
-        <section className="space-y-3">
-          <h2 className="text-lg font-bold">Categories</h2>
-          <div className="flex flex-wrap gap-2">
+        {/* Horizontal Category Chips */}
+        <section className="space-y-2.5">
+          <h2 className="text-sm font-bold text-[#5B6660] uppercase tracking-wider">
+            Categories
+          </h2>
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
             {CATEGORIES.map((cat) => (
-              <Link key={cat.slug} href={`/explore?category=${cat.slug}`}>
+              <Link key={cat.slug} href={`/explore?category=${cat.slug}`} className="shrink-0">
                 <Badge
                   variant="neutral"
-                  className="px-3 py-1.5 text-xs hover:bg-[#E8F5EF] hover:text-[#064E3B] cursor-pointer"
+                  className="px-3.5 py-2 text-xs font-semibold bg-white hover:bg-[#E8F5EF] hover:text-[#064E3B] hover:border-[#cde6da] transition-colors cursor-pointer"
                 >
                   {cat.label}
                 </Badge>
@@ -159,11 +185,13 @@ export default function DashboardPage() {
           </div>
         </section>
 
-        {/* Live Group Deals */}
-        <section className="space-y-4">
+        {/* Featured Local Deals */}
+        <section className="space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-bold">Live Group Deals</h2>
-            <Link href="/explore">
+            <h2 className="text-lg sm:text-xl font-bold">
+              Featured in {activeHood?.name ?? "Your Area"}
+            </h2>
+            <Link href={`/explore?neighbourhood=${selectedNeighbourhood}`}>
               <Button variant="ghost" size="sm">
                 See all <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Button>
@@ -171,7 +199,7 @@ export default function DashboardPage() {
           </div>
 
           {dealsLoading ? (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {[1, 2, 3].map((i) => (
                 <div
                   key={i}
@@ -179,22 +207,57 @@ export default function DashboardPage() {
                 />
               ))}
             </div>
-          ) : deals.length === 0 ? (
-            <div className="bg-white border border-[#E4E9E6] rounded-[18px] p-8 text-center space-y-3">
+          ) : localDeals.length === 0 ? (
+            <div className="bg-white border border-[#E4E9E6] rounded-[18px] p-6 text-center space-y-3">
               <p className="text-sm text-[#5B6660]">
-                No deals found in {activeHood?.name ?? "this neighbourhood"} right now.
+                No deals in {activeHood?.name ?? "this neighbourhood"} right now.
               </p>
               <Link href="/explore">
-                <Button variant="outline">Browse All Peshawar Deals</Button>
+                <Button variant="outline" size="sm">Browse All Peshawar Deals</Button>
               </Link>
             </div>
           ) : (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {deals.map((deal) => (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {localDeals.map((deal) => (
                 <DealCard key={deal.id} deal={deal} />
               ))}
             </div>
           )}
+        </section>
+
+        {/* Trending Deals */}
+        <section className="space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 className="text-lg sm:text-xl font-bold flex items-center gap-2">
+              <Flame className="w-5 h-5 text-[#087F5B]" aria-hidden="true" />
+              Trending Across Peshawar
+            </h2>
+            <Link href="/explore">
+              <Button variant="ghost" size="sm">
+                Explore <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Button>
+            </Link>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {trendingDeals.map((deal) => (
+              <DealCard key={deal.id} deal={deal} />
+            ))}
+          </div>
+        </section>
+
+        {/* Recently Added */}
+        <section className="space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 className="text-lg sm:text-xl font-bold flex items-center gap-2">
+              <Clock className="w-5 h-5 text-[#087F5B]" aria-hidden="true" />
+              Recently Added
+            </h2>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {recentlyAdded.map((deal) => (
+              <DealCard key={deal.id} deal={deal} />
+            ))}
+          </div>
         </section>
       </div>
     </AppShell>

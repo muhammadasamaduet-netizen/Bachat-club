@@ -28,16 +28,16 @@ export function DemoBanner() {
     <div
       role="region"
       aria-label="Demo mode notice"
-      className="bg-[#064E3B] text-white text-xs sm:text-sm px-4 py-2 border-b border-[#087F5B]"
+      className="bg-[#064E3B] text-white text-xs px-3 sm:px-4 py-1.5 border-b border-[#087F5B]"
     >
-      <div className="max-w-[1200px] mx-auto flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <FlaskConical className="w-4 h-4 text-[#F5C451] shrink-0" aria-hidden="true" />
-          <span>
-            <strong>DEMO MODE:</strong> data is sample data and stored only in this browser.
+      <div className="max-w-[1200px] mx-auto flex items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5 min-w-0">
+          <FlaskConical className="w-3.5 h-3.5 text-[#F5C451] shrink-0" aria-hidden="true" />
+          <span className="truncate">
+            <strong>DEMO MODE:</strong> Sample data stored in this browser.
           </span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 shrink-0">
           <label htmlFor="demo-persona" className="sr-only">
             Switch demo persona
           </label>
@@ -45,19 +45,19 @@ export function DemoBanner() {
             id="demo-persona"
             value={user?.role ?? "customer"}
             onChange={(e) => handleSwitch(e.target.value as UserRole)}
-            className="bg-[#087F5B] text-white text-xs font-semibold rounded-md px-2 py-1 border border-white/20 cursor-pointer"
+            className="bg-[#087F5B] text-white text-[11px] font-semibold rounded-md px-2 py-1 border border-white/20 cursor-pointer min-h-[28px]"
           >
-            <option value="customer">Persona: Customer</option>
-            <option value="supplier">Persona: Supplier</option>
-            <option value="admin">Persona: Admin</option>
+            <option value="customer">Customer</option>
+            <option value="supplier">Supplier</option>
+            <option value="admin">Admin</option>
           </select>
           <button
             type="button"
             onClick={() => setDismissed(true)}
             aria-label="Dismiss demo banner"
-            className="p-1 rounded hover:bg-white/10 min-w-[32px] min-h-[32px] flex items-center justify-center cursor-pointer"
+            className="p-1 rounded hover:bg-white/10 min-w-[28px] min-h-[28px] flex items-center justify-center cursor-pointer"
           >
-            <X className="w-4 h-4" />
+            <X className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>
